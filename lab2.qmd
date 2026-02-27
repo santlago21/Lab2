@@ -1,0 +1,84 @@
+---
+title: "Laboratorio 2: Entrega 2479"
+author: "Estudiante: Santiago Cardona"
+format: pdf
+---
+
+```{python}
+import pandas as pd
+import numpy as np
+
+df=pd.read_csv("Data\PPL_TRABAJO_ESTUDIO_ENSEÑANZA_INTRAMURAL_20260210.csv")
+```
+
+# Muestre las 18 primeras filas del dataframe
+```{python}
+df.head(18) 
+```
+
+
+# ¿Cuales son los nombres de las variables? Entregalos es una lista
+```{python}
+list(df.columns)
+```
+
+
+# Muestre en una tabla la información general sobre los atributos del dataframe
+```{python}
+df.info()
+```
+
+
+# ¿Cuántos NA existen en cada variable?
+```{python}
+df.isnull().sum()
+```
+
+
+# ¿Qué porcentaje de datos faltantes se presentan en cada variable?
+```{python}
+(df.isnull().sum() / len(df)) * 100
+```
+
+
+# ¿Cuántos NA existen en toda el fichero?
+```{python}
+df.isnull().sum().sum()
+```
+
+
+# Obtenga una descripción estadística de las variables numéricas.
+```{python}
+df.describe()
+```
+
+
+# ¿Cuantas variables numéricas y categorícas tiene es data set.
+```{python}
+conteo_de_tipos = df.dtypes.value_counts()
+print(conteo_de_tipos)
+```
+
+
+# ¿Cuál es tamaño de la muestra?
+```{python}
+len(df)
+```
+
+
+# Muestre cuáles y cuántos valores únicos tiene cada variable categórica
+```{python}
+x = df.select_dtypes(include=['object']).columns
+
+#creo un diccionario, donde cada clave es el nombre de la variable y el valor es el número de valores únicos
+diccionario_para_tabla={"variable": [], "valores unicos": []}
+for i in x:
+    diccionario_para_tabla["variable"].append(i)
+    diccionario_para_tabla["valores unicos"].append(df[i].nunique())
+
+#con el fin de imprimir una tabla con los resultados
+print(pd.DataFrame(diccionario_para_tabla))
+
+```
+
+

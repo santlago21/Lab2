@@ -1,0 +1,77 @@
+---
+title: "Mi primer documento"
+author: "Santiago Cardona"
+format: pdf
+---
+## Lectura de la base de datos
+
+```{python}
+import pandas as pd
+
+df2=pd.read_csv("Data/Iris.csv")
+df2
+```
+
+
+## Filtrar variables
+
+```{python}
+print(df2[("Sepal.Length")])
+df2["Sepal.Length"].mean()
+```
+
+
+
+## Lectura de una imagen
+
+![](Imag\photo-1689308271305-58e75832289b.jpg)
+
+## Clase 3
+
+```{python}
+s=pd.Series([10,20,30])
+s
+```
+
+## Series con indice personalizado
+
+```{python}
+s = pd.Series([10, 20, 30], index=["a", "b", "c"])
+s
+```
+
+## Aceso a elementos en series
+
+```{python}
+s["a"]     # Por etiqueta
+s[0]       # Por posición
+```
+
+
+## Operaciones sobre Series
+
+```{python}
+s.mean()
+s > 15
+```
+
+## Creación de un DataFrame
+
+```{python}
+data = {
+    "edad": [20, 25, 30],
+    "altura": [170, 180, 175]
+}
+
+df = pd.DataFrame(data)
+df
+```
+
+## Operaciones básicas con DataFrame
+
+```{python}
+df["edad"]          # Selección de columna
+df.mean()           # Media por columna
+df[df["edad"] > 22] # Filtrado
+```
+
